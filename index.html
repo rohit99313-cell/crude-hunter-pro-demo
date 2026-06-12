@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crude Hunter Pro">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0f'/><text y='.9em' font-size='90'>⚡</text></svg>">
+<title>Crude Hunter Pro v2 — UI Demonstration</title>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — HIGH VISIBILITY ALL LIGHTING
+═══════════════════════════════════════════ */
+:root {
+  --bg:      #0a0a0f;
+  --bg2:     #111118;
+  --bg3:     #18181f;
+  --bg4:     #202028;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.14);
+  --text:    #ffffff;
+  --text2:   #ccccdd;
+  --text3:   #ffffff;
+  --green:        #00ff88;
+  --green-bg:     rgba(0,255,136,0.08);
+  --green-border: rgba(0,255,136,0.35);
+  --red:          #ff3333;
+  --red-bg:        rgba(255,51,51,0.08);
+  --red-border:   rgba(255,51,51,0.35);
+  --amber:        #ffcc00;
+  --amber-bg:     rgba(255,204,0,0.08);
+  --amber-border: rgba(255,204,0,0.35);
+  --orange:       #ff7700;
+  --orange-bg:    rgba(255,119,0,0.08);
+  --blue:         #44aaff;
+  --blue-bg:      rgba(68,170,255,0.08);
+  --blue-border:  rgba(68,170,255,0.35);
+  --purple:       #bb55ff;
+  --purple-bg:    rgba(187,85,255,0.08);
+  --purple-border:rgba(187,85,255,0.35);
+  --mono: 'Courier New', monospace;
+  --r: 10px;
+  --r2: 14px;
+}
+/* LIGHT THEME */
+body.light {
+  --bg: #ffffff;
+  --bg2: #ffffff;
+  --bg3: #f1f5f9;
+  --bg4: #e2e8f0;
+  --border: rgba(0,0,0,0.12);
+  --border2: rgba(0,0,0,0.2);
+  --text: #000000;
+  --text2: #1e293b;
+  --text3: #000000;
+  --green: #15803d;
+  --green-bg: rgba(21,128,61,0.12);
+  --green-border: rgba(21,128,61,0.4);
+  --red: #b91c1c;
+  --red-bg: rgba(185,28,28,0.12);
+  --red-border: rgba(185,28,28,0.4);
+  --amber: #b45309;
+  --amber-bg: rgba(180,83,9,0.12);
+  --amber-border: rgba(180,83,9,0.4);
+}  
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── LAPTOP LAYOUT ─── */
+@media (min-width: 768px) {
+  .app-shell { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+  .header { grid-column: 1 / -1; }
+  .sidebar { display: flex !important; grid-row: 2; flex-direction: column; background: var(--bg2); border-right: 1px solid var(--border); padding: 16px 0; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
+  .main-content { grid-row: 2; overflow-y: auto; }
+  .bottom-nav { display: none !important; }
+  .tab-content { max-width: 780px; margin: 0 auto; padding: 20px 24px; }
+  .signal-dir { font-size: 40px !important; }
+  .metric-val { font-size: 26px !important; }
+}
+
+/* ─── MOBILE LAYOUT ─── */
+@media (max-width: 767px) {
+  .sidebar { display: none !important; }
+  .main-content { padding-bottom: 70px; }
+  .tab-content { padding: 12px; }
+}
+
+/* HEADER */
+.header {
+  background: var(--bg2);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-logo { font-size: 20px; font-weight: 800; color: var(--amber); letter-spacing: 1px; }
+.header-badge { font-size: 10px; background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); padding: 2px 8px; border-radius: 20px; letter-spacing: 1px; }
+.live-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.wti-box { text-align: right; }
+.wti-label { font-size: 10px; color: var(--text3); }
+.wti-price { font-size: 17px; font-weight: 700; font-family: var(--mono); color: var(--amber); }
+
+/* SIDEBAR NAV (laptop) */
+.sidebar { display: none; }
+.sb-nav-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 20px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text3);
+  background: none; border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer; width: 100%; text-align: left;
+  transition: all 0.15s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-nav-btn:hover { color: var(--text2); background: rgba(255,255,255,0.03); }
+.sb-nav-btn.active { color: var(--amber); border-left-color: var(--amber); background: rgba(255,204,0,0.05); }
+.sb-nav-icon { font-size: 16px; width: 20px; text-align: center; }
+.sb-section { font-size: 10px; color: var(--text3); letter-spacing: 2px; padding: 14px 20px 4px; text-transform: uppercase; }
+.sb-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+/* BOTTOM NAV (mobile) */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg2); border-top: 1px solid var(--border);
+  display: flex; z-index: 200;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.bnav-btn {
+  flex: 1; padding: 10px 4px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  min-height: 56px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bnav-btn.active { color: var(--amber); }
+.bnav-icon { font-size: 18px; }
+
+/* TABS */
+.tab { display: none; }
+.tab.active { display: block; }
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1.2px; color: var(--text3);
+  text-transform: uppercase; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* SIGNAL BOX */
+.signal-box {
+  border-radius: var(--r2); padding: 22px 18px;
+  text-align: center; margin-bottom: 12px; border: 2px solid;
+}
+.signal-box.ce  { background: var(--green-bg);  border-color: var(--green); }
+.signal-box.pe  { background: var(--red-bg);    border-color: var(--red); }
+.signal-box.wait{ background: var(--amber-bg);  border-color: var(--amber); }
+.signal-box.block{background: var(--purple-bg); border-color: var(--purple); }
+.signal-dir { font-size: 34px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+.signal-dir.ce  { color: var(--green); }
+.signal-dir.pe  { color: var(--red); }
+.signal-dir.wait{ color: var(--amber); }
+.signal-dir.block{color: var(--purple); }
+.signal-conf { font-size: 28px; font-weight: 700; font-family: var(--mono); margin: 4px 0; }
+.signal-sub { font-size: 14px; color: var(--text2); margin-top: 6px; line-height: 1.5; }
+
+/* SCORE BAR */
+.score-number { font-size: 52px; font-weight: 900; font-family: var(--mono); line-height: 1; }
+.score-bar-bg { height: 12px; background: var(--bg3); border-radius: 6px; overflow: hidden; margin: 8px 0; }
+.score-bar-fill { height: 12px; border-radius: 6px; transition: width 1s ease; }
+
+/* LAYER ROW */
+.layer-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+.layer-row:last-child { border-bottom: none; }
+.layer-name { font-size: 13px; color: var(--text2); min-width: 155px; }
+.layer-track { flex: 1; height: 5px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.layer-fill { height: 5px; border-radius: 3px; }
+.layer-pts { font-size: 14px; font-weight: 700; font-family: var(--mono); min-width: 44px; text-align: right; }
+
+/* INPUTS */
+.input-group { margin-bottom: 10px; }
+.input-label { font-size: 12px; color: var(--text3); margin-bottom: 4px; display: block; font-weight: 500; }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+input[type=number], input[type=text], input[type=password], select, textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 16px;
+  font-family: var(--mono);
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s;
+  touch-action: manipulation;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+select option { background: var(--bg2); color: var(--text); }
+textarea { resize: vertical; min-height: 80px; font-size: 13px; }
+
+/* BUTTONS */
+.btn {
+  width: 100%; padding: 14px;
+  border-radius: var(--r); border: none;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.5px;
+  transition: all 0.15s; margin-bottom: 8px;
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+.btn-primary   { background: var(--amber); color: #000; }
+.btn-primary:hover { background: #ffd633; }
+.btn-green     { background: var(--green); color: #000; }
+.btn-red       { background: var(--red); color: #fff; }
+.btn-blue      { background: var(--blue); color: #000; }
+.btn-outline   { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
+.btn-outline:hover { background: var(--bg3); }
+.btn-telegram  { background: #0088cc; color: #fff; }
+.btn:active    { transform: scale(0.97); opacity: 0.9; }
+.btn-sm { padding: 8px 12px; font-size: 13px; width: auto; margin: 0; }
+
+/* METRIC GRID */
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.metric-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.metric { background: var(--bg3); border-radius: var(--r); padding: 12px 14px; }
+.metric-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+.metric-val { font-size: 22px; font-weight: 700; font-family: var(--mono); }
+.metric-val.green  { color: var(--green); }
+.metric-val.red    { color: var(--red); }
+.metric-val.amber  { color: var(--amber); }
+.metric-val.blue   { color: var(--blue); }
+.metric-val.white  { color: #fff; }
+.metric-val.orange { color: var(--orange); }
+
+/* TAGS */
+.tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+.tag-green  { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+.tag-red    { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+.tag-amber  { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+.tag-blue   { background: var(--blue-bg);   color: var(--blue);   border: 1px solid var(--blue-border); }
+.tag-gray   { background: var(--bg4); color: var(--text2); border: 1px solid var(--border2); }
+
+/* STATUS BOX */
+.status-box { border-radius: var(--r); padding: 12px 14px; margin-bottom: 8px; font-size: 13px; border-left: 3px solid; }
+.status-box.ok     { background: var(--green-bg);  border-color: var(--green);  color: var(--green); }
+.status-box.warn   { background: var(--amber-bg);  border-color: var(--amber);  color: var(--amber); }
+.status-box.error  { background: var(--red-bg);    border-color: var(--red);    color: var(--red); }
+.status-box.info   { background: var(--blue-bg);   border-color: var(--blue);   color: var(--blue); }
+.status-box.gemini { background: var(--purple-bg); border-color: var(--purple); color: var(--purple); }
+
+/* CHECK LIST */
+.check-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.check-item:last-child { border-bottom: none; }
+.check-box { width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--border2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.2s; margin-top: 1px; }
+.check-item.checked .check-box { background: var(--green); border-color: var(--green); color: #000; }
+.check-text { font-size: 14px; color: var(--text2); line-height: 1.5; }
+.check-item.checked .check-text { color: var(--text3); text-decoration: line-through; }
+
+/* RULE CARD */
+.rule-card { background: var(--bg3); border-radius: var(--r); padding: 14px; margin-bottom: 10px; border-left: 3px solid; }
+.rule-num  { font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 3px; }
+.rule-title{ font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.rule-desc { font-size: 13px; color: var(--text3); line-height: 1.6; }
+
+/* TABLE */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { font-size: 11px; color: var(--text3); text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+.data-table td { font-size: 13px; padding: 9px 6px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.data-table td:last-child { text-align: right; font-family: var(--mono); color: var(--text); }
+.data-table tr:last-child td { border-bottom: none; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--amber); text-transform: uppercase; margin: 16px 0 10px; }
+
+/* LOADING */
+.loading { text-align: center; padding: 20px; color: var(--text3); font-size: 14px; }
+.spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--border2); border-top-color: var(--amber); border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* RESULT SECTION */
+.result-section { display: none; }
+.result-section.show { display: block; }
+
+/* WARNING BANNERS */
+.warn-banner { padding: 11px 16px; font-size: 14px; font-weight: 700; text-align: center; display: none; pointer-events: none; }
+.warn-banner.show { display: block; pointer-events: auto; }
+.warn-banner.yellow { background: rgba(255,204,0,0.15); color: var(--amber); border-bottom: 1px solid var(--amber-border); }
+.warn-banner.red    { background: rgba(255,51,51,0.15);  color: var(--red);   border-bottom: 1px solid var(--red-border); }
+
+.alarm-overlay {
+  display: none;
+  pointer-events: none;
+  position: fixed; inset: 0; z-index: 9999;
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 28px;
+}
+.alarm-overlay.active {
+  display: flex;
+  pointer-events: auto;
+}
+.alarm-overlay.sl30 { background: rgba(200,10,10,0.97); }
+.alarm-overlay.sl50 { background: rgba(100,0,180,0.97); }
+.alarm-title { font-size: 52px; font-weight: 900; color: #fff; letter-spacing: 2px; animation: shake 0.25s infinite; }
+.alarm-sub { font-size: 18px; color: rgba(255,255,255,0.9); margin: 12px 0 32px; line-height: 1.6; }
+@keyframes shake { 0%,100%{transform:translateX(0);} 33%{transform:translateX(-8px);} 66%{transform:translateX(8px);} }
+
+/* STOCK GRID */
+.stock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stock-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg3); border-radius: 8px; padding: 8px 10px; }
+.stock-name { font-size: 12px; color: var(--text2); font-weight: 600; }
+.stock-sel { padding: 4px 6px; font-size: 12px; background: var(--bg4); border: 1px solid var(--border); color: var(--text); border-radius: 6px; width: 90px; touch-action: manipulation; }
+
+/* TELEGRAM BADGE */
+.tg-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(0,136,204,0.12); border: 1px solid rgba(0,136,204,0.3); border-radius: 6px; padding: 3px 10px; font-size: 12px; color: #0088cc; font-weight: 600; }
+
+/* SCROLL */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+
+/* SETTINGS */
+.set-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.set-label { font-size: 12px; color: var(--text3); margin-bottom: 6px; font-weight: 500; }
+.set-desc  { font-size: 11px; color: var(--text3); margin-top: 5px; line-height: 1.5; }
+
+/* CONFIDENCE BADGE */
+.conf-badge { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+.conf-high   { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+.conf-medium { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+.conf-low    { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+
+/* AUTO FETCH STATUS */
+.fetch-grid { display: flex; flex-direction: column; gap: 5px; }
+.fetch-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 5px 0; }
+.fetch-icon { width: 18px; text-align: center; }
+
+/* URL LINKS */
+.url-link-btn { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bg3); border-radius: var(--r); margin-bottom: 8px; text-decoration: none; color: var(--text2); font-size: 13px; border: 1px solid var(--border); touch-action: manipulation; }
+.url-link-btn:hover { border-color: var(--amber); color: var(--amber); }
+.url-icon { font-size: 18px; }
+
+/* KEY LEVELS */
+.level-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.level-item:last-child { border-bottom: none; }
+.level-val { font-size: 18px; font-weight: 700; font-family: var(--mono); }
+.level-dist { font-size: 12px; color: var(--text3); }
+
+/* EXHAUSTION ALERT */
+.exhaustion-alert { background: rgba(255,119,0,0.1); border: 2px solid var(--orange); border-radius: var(--r2); padding: 16px; margin-bottom: 12px; }
+.exhaustion-title { font-size: 16px; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+.exhaustion-body { font-size: 13px; color: var(--text2); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="warn-banner yellow" id="warn1030">⚠️ 10:30 PM — Last 90 mins of MCX. Theta burning fast. Consider booking profits.</div>
+<div class="warn-banner red"    id="warn1100">🚨 11:00 PM — DO NOT enter new positions. MCX closes in 30 mins.</div>
+
+<div class="app-shell">
+
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="header-logo">⚡ CRUDE HUNTER PRO</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:1px;">
+        <span class="live-dot"></span>
+        <span id="live-time">--:--</span> IST &nbsp;·&nbsp; v2.0
+        <span id="tg-status" class="tg-badge" style="display:none;margin-left:8px;">📱 TG</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="wti-box">
+      <div class="wti-label">WTI CRUDE</div>
+      <div class="wti-price" id="wti-price">—</div>
+    </div>
+    <div class="wti-box">
+      <div class="wti-label">BRENT</div>
+      <div class="wti-price" id="header-brent" style="color:var(--orange);">—</div>
+    </div>
+     <div class="wti-box">
+      <div class="wti-label">NIFTY</div>
+      <div class="wti-price" id="header-nifty" style="color:var(--blue);">—</div>
+    </div>
+     <button onclick="toggleTheme()">🌗</button>
+  </div>
+</div>
+
+<div class="sidebar">
+  <div class="sb-section">MCX Crude</div>
+  <button class="sb-nav-btn active" onclick="showTab('mcx-signal',this)"><span class="sb-nav-icon">📊</span>MCX Signal</button>
+  <button class="sb-nav-btn" onclick="showTab('mcx-position',this)"><span class="sb-nav-icon">💰</span>MCX P&L + SL</button>
+  <div class="sb-divider"></div>
+  <div class="sb-section">NIFTY Options</div>
+  <button class="sb-nav-btn" onclick="showTab('nifty-signal',this)"><span class="sb-nav-icon">🎯</span>NIFTY Direction</button>
+  <button class="sb-nav-btn" onclick="showTab('nifty-position',this)"><span class="sb-nav-icon">📈</span>NIFTY P&L</button>
+  <button class="sb-nav-btn" onclick="showTab('momentum',this)"><span class="sb-nav-icon">🚀</span>Trade with Flow</button>
+  <div class="sb-divider"></div>
+  <div class="sb-section">System</div>
+  <button class="sb-nav-btn" onclick="showTab('rules',this)"><span class="sb-nav-icon">✅</span>GO/NO-GO Rules</button>
+  <button class="sb-nav-btn" onclick="showTab('settings',this)"><span class="sb-nav-icon">⚙️</span>Settings</button>
+  <button class="sb-nav-btn" onclick="showTab('journal',this)"><span class="sb-nav-icon">📓</span>Journal</button>
+  <div class="sb-divider"></div>
+  <div style="padding:16px 20px;">
+    <div style="font-size:11px;color:var(--text3);line-height:1.8;">
+      Portfolio Demonstration System<br>
+      Automated Option Analysis Dashboard<br>
+      MCX CrudeoilM + NSE NIFTY
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+
+<div class="tab active tab-content" id="tab-mcx-signal">
+  <div class="card">
+    <div id="mcx-saved-banner" style="display:none;font-size:12px;padding:6px 0 2px;margin-bottom:4px;"></div>
+    <div class="card-title">🤖 Auto-Fetch MCX Option Chain via Private API</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:12px;">Fetches operational statistics directly into dashboard arrays.</div>
+    <div class="input-group">
+      <label class="input-label">Expiry Month (MCX CrudeoilM)</label>
+      <select id="mcx-expiry-auto"></select>
+    </div>
+    <button class="btn btn-primary" onclick="autoFetchMCXChain()">
+      <span id="mcx-auto-btn-text">🔄 AUTO-FETCH DISPATCH CHAIN</span>
+    </button>
+    <div id="mcx-auto-status"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✍️ Dashboard Sandbox Control</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px;">Manual baseline data control parameters:</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Underlying Index Base (₹)</label>
+        <input type="number" id="mcx-underlying" placeholder="e.g. 6300">
+      </div>
+      <div class="input-group">
+        <label class="input-label">VWAP Reference (₹)</label>
+        <input type="number" id="mcx-vwap" placeholder="Manual baseline entry">
+        <div id="mcx-vwap-status" style="margin-top:4px;min-height:16px;"></div>
+        <button class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="fetchMCXVWAP()">🔄 Refresh VWAP Baseline</button>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Structure Layout Metric</label>
+        <select id="mcx-structure">
+          <option value="bullish">Bullish Alignment</option>
+          <option value="bearish">Bearish Alignment</option>
+          <option value="sideways">Range Consolidation</option>
+        </select>
+      </div>
+      <div class="input-group" style="margin-top:8px;">
+        <label class="input-label">Global Currency Weighted Index (DXY)</label>
+        <div id="dxy-display" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:10px 14px;font-family:var(--mono);font-size:14px;color:var(--text3);">Initialising Engine...</div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Temporal Decay Category</label>
+        <select id="mcx-dte">
+          <option value="21">Tier 1 (>21 Days)</option>
+          <option value="14">Tier 2 (14-21 Days)</option>
+          <option value="7">Tier 3 (7-14 Days)</option>
+          <option value="3">Tier 4 (3-7 Days)</option>
+          <option value="0">Tier 5 (Decay Boundary Locked)</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Call Matrix Aggregate</label>
+        <input type="number" id="mcx-call-oi" placeholder="Call Volume Metrics">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Put Matrix Aggregate</label>
+        <input type="number" id="mcx-put-oi" placeholder="Put Volume Metrics">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Upper Metric Boundary Node</label>
+        <input type="number" id="mcx-call-wall" placeholder="e.g. 6400">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Lower Metric Boundary Node</label>
+        <input type="number" id="mcx-put-wall" placeholder="e.g. 6200">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Premium Matrix Vector A</label>
+        <input type="number" id="mcx-atm-call" placeholder="Vector Delta values">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Premium Matrix Vector B</label>
+        <input type="number" id="mcx-atm-put" placeholder="Vector Gamma values">
+      </div>
+    </div>
+    <button class="btn btn-outline" onclick="analyseMCX()">⚡ Process Model Vectors</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Production Inventory Track Node</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:10px;">Macroeconomic actual delta performance parameters tracking node.</div>
+    <div class="input-group">
+      <label class="input-label">Delta Deviation Unit Thresholds (e.g. -3.2 or +1.8)</label>
+      <input type="number" id="eia-actual" placeholder="e.g. -3.2" step="0.1" oninput="localStorage.setItem('saved_eia', this.value); interpretEIA()">
+    </div>
+    <div id="eia-result" style="min-height:20px;margin-top:8px;"></div>
+  </div>
+
+  <div class="result-section" id="mcx-result">
+    <div id="mcx-signal-box"></div>
+    <div class="card">
+      <div class="card-title">System Vector Analytics</div>
+      <div id="mcx-breakdown"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Decay Probability Curve</div>
+      <div id="mcx-theta"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Data Concordance Cross-Check Matrix</div>
+      <div id="mcx-dual"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-mcx-position">
+  <div class="card">
+    <div class="card-title">📱 Synchronised Active Vectors (Demo Simulation)</div>
+    <button class="btn btn-primary" onclick="fetchKitePositions()">🔄 Mock API Sync Execution</button>
+    <div id="kite-positions"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💰 Dashboard Yield Metric Simulator</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Target Range Target Node</label>
+        <input type="number" id="pos-strike" placeholder="e.g. 6300">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Execution Channel Direction</label>
+        <select id="pos-type">
+          <option value="CE">Channel Pathway A (Ascending)</option>
+          <option value="PE">Channel Pathway B (Descending)</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Initial Vector Cost (₹)</label>
+        <input type="number" id="pos-entry" placeholder="Baseline asset threshold">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Real-Time Vector Price (₹)</label>
+        <input type="number" id="pos-current" placeholder="Current scalar values" oninput="autoCheckSL()">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Volume Allocator Scaling Multiplier</label>
+        <input type="number" id="pos-lots" value="1" min="1">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Days to Expiry Curve</label>
+        <input type="number" id="pos-dte" placeholder="e.g. 8" min="0">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcMCXPos()">📊 Evaluate Yield Matrices</button>
+  </div>
+
+  <div class="result-section" id="mcx-pos-result">
+    <div class="metric-grid" id="mcx-pos-metrics"></div>
+    <div id="mcx-pos-sl"></div>
+    <div id="mcx-pos-theta"></div>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-nifty-signal">
+  <div id="fii-stale-banner"></div>
+  <div id="nifty-event-banner"></div>
+  <div class="card" id="daily-checklist-card">
+    <div class="card-title">☀️ Daily Operational Execution Flow Checklist</div>
+    <div id="daily-tasks">
+      <div class="check-item" id="dt-token"><div class="check-box" id="dtb-token"></div><div class="check-text">Simulation Token Parameter Verification</div></div>
+      <div class="check-item" id="dt-gift"><div class="check-box" id="dtb-gift"></div><div class="check-text">Pre-Market Open Matrix Verification</div></div>
+      <div class="check-item" id="dt-fetch"><div class="check-box" id="dtb-fetch"></div><div class="check-text">Execute Core Analytics Pipeline Engine</div></div>
+      <div class="check-item" id="dt-stocks"><div class="check-box" id="dtb-stocks"></div><div class="check-text">Weighting Asset Structural Index Allocation Balance</div></div>
+      <div class="check-item" id="dt-pcr"><div class="check-box" id="dtb-pcr"></div><div class="check-text">Proportional Ratio Balance Ingestion Verified</div></div>
+      <div class="check-item" id="dt-fii"><div class="check-box" id="dtb-fii"></div><div class="check-text">Institutional Aggregate Data Matrix Loaded</div></div>
+      <div class="check-item" id="dt-dxy"><div class="check-box" id="dtb-dxy"></div><div class="check-text">Global Weighted Macro Index Checked</div></div>
+      <div class="check-item" id="dt-eia"><div class="check-box" id="dtb-eia"></div><div class="check-text">Inventory Cross Check Nodes Completed</div></div>
+    </div>
+    <div id="daily-progress" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Pre-Market Boundary Variance Tracking Node</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Index Boundary Node Target</label>
+        <input type="number" id="gift-nifty" placeholder="e.g. 24117" oninput="calcGiftNiftyGap();updateDailyChecklist();">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Prior Cycle Baseline Close</label>
+        <input type="number" id="prev-nifty-close" placeholder="Auto-calculated">
+      </div>
+    </div>
+    <div id="gift-nifty-gap" style="min-height:20px;margin-bottom:8px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💧 Order Book Volume Sweep Interface</div>
+    <div id="liquidity-sweep-display">
+      <div style="font-size:13px;color:var(--text3);">Initialise data fetch module...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Index Structural Trend Model Node</div>
+    <div id="market-structure-display">
+      <div style="font-size:13px;color:var(--text3);">Initialise architecture map matrix...</div>
+    </div> 
+  </div>
+
+  <div class="card">
+    <div class="card-title">📍 Macro Dynamic Trend Line Channels</div>
+    <div class="metric-grid" id="pdhl-display">
+      <div class="metric"><div class="metric-label">Structural Ceiling Array</div><div class="metric-val green" id="pdh-val">—</div></div>
+      <div class="metric"><div class="metric-label">Structural Floor Array</div><div class="metric-val red" id="pdl-val">—</div></div>
+    </div>
+    <div id="pdhl-signal" style="min-height:20px;margin-top:4px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🕯️ Initial Phase Range Boundary Track Node</div>
+    <div id="opening-range-display">
+      <div style="font-size:13px;color:var(--text3);">Waiting for active cycle telemetry stream...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📉 Macro Cycle Structural Direction Bias Map</div>
+    <div id="trend-15m-display">
+      <div style="font-size:13px;color:var(--text3);">Waiting for cycle slice generation parameters...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌐 Global Dashboard Orchestration Pipeline</div>
+    <button class="btn btn-primary" onclick="fetchAllNiftyData()">
+      <span id="nifty-fetch-text">🚀 RUN INTEGRATED SYSTEM PIPELINE</span>
+    </button>
+    <div id="nifty-fetch-status" class="fetch-grid" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏰ Cycle Safety Operational Envelope Clock</div>
+    <div id="time-quality-display"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💥 Trend Momentum Saturation Evaluation Model</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Cycle Net Step Range Delta</label>
+        <input type="number" id="move-pts" placeholder="e.g. +560">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Volume Coefficient Scalar</label>
+        <select id="vol-coeff">
+          <option value="3">Tier A — Surge Density</option>
+          <option value="2">Tier B — Above Baseline</option>
+          <option value="1" selected>Tier C — Normal Flow Baseline</option>
+          <option value="0">Tier D — Reduced Velocity</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Index Momentum Envelope Parameter</label>
+        <input type="number" id="nifty-rsi" placeholder="e.g. 68" step="0.1">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Aggregate Proportional Ratio Coefficient</label>
+        <input type="number" id="nifty-pcr" placeholder="e.g. 0.82" step="0.01" oninput="localStorage.setItem('saved_pcr', this.value)">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✍️ Manual Data Entry Node Override Sandbox</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Index Structural Value Base</label>
+        <input type="number" id="nifty-price" placeholder="e.g. 24500">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Mean Weighted Institutional Reference (VWAP)</label>
+        <input type="number" id="nifty-vwap" placeholder="Baseline value parameter">
+      </div>    
+      <div class="input-group">
+        <label class="input-label">System Instability Coefficient Metric</label>
+        <input type="number" id="nifty-vix" placeholder="e.g. 14.5" step="0.1">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Technicals Layer State Node Alpha</label>
+        <select id="nifty-dma50">
+          <option value="above">Upper Structural Channel Position</option>
+          <option value="below">Lower Structural Channel Position</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Technicals Layer State Node Beta</label>
+        <select id="nifty-dma200">
+          <option value="above">Upper Structural Channel Position</option>
+          <option value="below">Lower Structural Channel Position</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Institutional Activity Vector Value Net Matrix</label>
+      <input type="number" id="nifty-fii" placeholder="e.g. -2500" oninput="localStorage.setItem('fii_entry_date', new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })); localStorage.setItem('saved_fii', this.value); updateDailyChecklist();">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Basket Component Index Matrix Array Weight Alignment Map</div>
+    <div class="stock-grid">
+      <div class="stock-row"><span class="stock-name">Component Primary Alpha (13%)</span><select class="stock-sel" id="s-hdfc"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Primary Beta (9%)</span><select class="stock-sel" id="s-reliance"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Primary Gamma (7%)</span><select class="stock-sel" id="s-icici"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Primary Delta (5%)</span><select class="stock-sel" id="s-tcs"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Secondary Alpha (4%)</span><select class="stock-sel" id="s-infy"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Secondary Beta (4%)</span><select class="stock-sel" id="s-kotak"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Secondary Gamma (4%)</span><select class="stock-sel" id="s-lt"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Secondary Delta (3%)</span><select class="stock-sel" id="s-axis"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Tertiary Alpha (3%)</span><select class="stock-sel" id="s-sbi"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+      <div class="stock-row"><span class="stock-name">Component Tertiary Beta (3%)</span><select class="stock-sel" id="s-itc"><option value="1">📈 Upper</option><option value="0" selected>↔ Axis</option><option value="-1">📉 Lower</option></select></div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:8px;">
+    <button class="btn btn-primary" style="flex:2;" onclick="analyseNifty()">⚡ EVALUATE INTEGRATED LAYERS MODEL</button>
+    <button class="btn btn-telegram" style="flex:1;" onclick="scanNewsGemini()">🤖 Demonstration Scan</button>
+  </div>
+
+  <div class="result-section" id="nifty-result">
+    <div id="nifty-signal-box"></div>
+    <div id="nifty-exhaustion-box"></div>
+    <div class="card">
+      <div class="card-title">Orchestration Decision Engine Evaluation Vector</div>
+      <div id="nifty-vix-meter"></div>
+      <div id="nifty-score-display"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Functional Engine Layer Weights Breakdown</div>
+      <div id="nifty-layers"></div>
+    </div>
+    <div id="nifty-gemini-card"></div>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-nifty-position">
+  <div class="card">
+    <div class="card-title">📈 Vector Suite Yield Simulator Workspace</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Simulation Index Cluster Strike Node</label>
+        <input type="number" id="np-strike" placeholder="e.g. 24800">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Channel Matrix Stream Model Map</label>
+        <select id="np-type">
+          <option value="CE">Channel Array High-Bound</option>
+          <option value="PE">Channel Array Low-Bound</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Base Matrix Variable Input Capital Vector</label>
+        <input type="number" id="np-entry" placeholder="e.g. 180">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Real-Time Virtual Scaled Variable Input</label>
+        <input type="number" id="np-current" placeholder="Streaming telemetry...">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Scaling Matrix Units Coefficients</label>
+        <input type="number" id="np-lots" value="1" min="1">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Time Steps Remaining to Boundary Boundary</label>
+        <input type="number" id="np-dte" placeholder="e.g. 75" min="0">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcNiftyPos()">📊 Compute Simulation Outcomes</button>
+  </div>
+
+  <div class="result-section" id="nifty-pos-result">
+    <div class="metric-grid" id="np-metrics"></div>
+    <div id="np-sl-card"></div>
+    <div id="np-target-card"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📍 High Probability Pivot Coordinates Profile Repository</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <input type="number" id="new-level" placeholder="Add custom grid coordinate node e.g. 24000" style="flex:1;">
+      <button class="btn btn-outline btn-sm" onclick="addLevel()">+ Inject Coordinate</button>
+    </div>
+    <div id="levels-list"></div>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-momentum">
+  <div style="background:linear-gradient(135deg,rgba(255,184,0,0.15),rgba(255,102,0,0.1));border:1px solid rgba(255,184,0,0.3);border-radius:14px;padding:16px;margin-bottom:12px;">
+    <div style="font-size:16px;font-weight:700;color:var(--amber);margin-bottom:6px;">🚀 Strategic Vector Direction Flow Execution Profile</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.7;">
+      Algorithmic visualization methodology: Displays processing of macro variance trends across longer temporal horizons to demonstrate decay risk minimization system structures.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Step 1 — Simulation Ingestion Module Matrix Window</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Cycle Index Historic Zero Node Marker (₹)</label>
+        <input type="number" id="mf-prev-close" placeholder="e.g. 22679" oninput="calcMomentum()">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Cycle Index Real-Time Value Parameter (₹)</label>
+        <input type="number" id="mf-current" placeholder="e.g. 22182" oninput="calcMomentum()">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Velocity Envelope Index Vector</label>
+        <input type="number" id="mf-rsi" placeholder="e.g. 32" step="0.1" oninput="calcMomentum()">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Activity Volume Scale Density Weights</label>
+        <select id="mf-vol" onchange="calcMomentum()">
+          <option value="3">Density Profile Cluster Alpha</option>
+          <option value="2" selected>Density Profile Cluster Beta</option>
+          <option value="1">Density Profile Cluster Gamma</option>
+          <option value="0.5">Density Profile Cluster Delta</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Candle Phase Alignment Trend Direction Mapping</label>
+        <select id="mf-candle" onchange="calcMomentum()">
+          <option value="down3">Descending Continuum Group Alpha</option>
+          <option value="down2">Descending Continuum Group Beta</option>
+          <option value="mixed">Non-Linear Phase Distribution</option>
+          <option value="up2">Ascending Continuum Group Beta</option>
+          <option value="up3">Ascending Continuum Group Alpha</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Structural Chaos Variance Indicator</label>
+        <input type="number" id="mf-vix" placeholder="e.g. 14.5" step="0.1" oninput="calcMomentum()">
+      </div>
+    </div>
+  </div>
+
+  <div id="mf-verdict"></div>
+
+  <div class="result-section" id="mf-pullback-section">
+    <div class="card">
+      <div class="card-title">⏳ Step 2 — Trace Correction Reversion Target Zones</div>
+      <div id="mf-pullback-display"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎯 Step 3 — Optimal Model Parameter Targets</div>
+      <div id="mf-entry-display"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📈 Step 4 — Dynamic Variance Mitigation Control Array</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Vector Asset Type Selector Block</label>
+        <select id="mf-option-type">
+          <option value="PE">Matrix Layout Orientation Inverse</option>
+          <option value="CE">Matrix Layout Orientation Direct</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Virtual Coordinate Target Node Identifier</label>
+        <input type="number" id="mf-strike" placeholder="e.g. 22200">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Baseline Cost Parameter Scalar (₹)</label>
+        <input type="number" id="mf-entry-prem" placeholder="e.g. 180" oninput="calcTrailSL()">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Current Asset Valuation Parameter (₹)</label>
+        <input type="number" id="mf-current-prem" placeholder="Simulating feed..." oninput="calcTrailSL()">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Volume Allocator Multiplier Units</label>
+        <input type="number" id="mf-lots" value="1" min="1" oninput="calcTrailSL()">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Simulation Initialisation Timestamp</label>
+        <input type="text" id="mf-entry-date" placeholder="e.g. 02 Apr">
+      </div>
+    </div>
+    <div id="mf-trail-display"></div>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-rules">
+  <div class="card">
+    <div class="card-title">✅ Operational Threshold Validation Governance Matrix</div>
+    <div id="gonogo-list">
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Asset alignment is correlated with a historical major rounding coordinate node.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Order book liquidity structural sweep behavior pattern verified.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Structural structural trajectory change confirmation candlestick verified.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Density cluster deviation verification validation parameter passed.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Primary baseline core basket index components weight trajectory vector aligned.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Macro stability indicators do not display extreme structural anomalies or system block alerts.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Temporal clock interval aligns inside the prime volume liquidity capture window.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Risk mitigation boundary matrices defined and verified inside stack architecture.</div></div>
+    </div>
+    <div id="gonogo-verdict" style="margin-top:14px;"></div>
+    <button class="btn btn-outline" style="margin-top:8px;" onclick="resetChecklist()">🔄 Clear Validation States</button>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-settings">
+  <div class="card">
+    <div class="card-title">⚙️ Sandbox Environment Connectivity Settings Panel</div>
+    <div class="status-box info" style="margin-bottom:12px;">Demonstrates secure data bridge orchestration and private system variable management architecture blueprints.</div>
+    <div class="set-row">
+      <div class="set-label">Secure Messaging API End-Point Bridge Routing Channel</div>
+      <input type="text" id="set-tg-token" placeholder="Enforce secure environmental variable abstraction mapping...">
+    </div>
+    <div class="set-row">
+      <div class="set-label">Secure Communications Destination Node Routing Array ID</div>
+      <input type="text" id="set-tg-chatid" placeholder="Routing array identity code identifier...">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔐 Web Token Key Interface Configuration Node Mapping</div>
+    <div class="set-row">
+      <div class="set-label">Cloud Middleware Server Endpoint Architecture Script Bridge URL</div>
+      <input type="text" id="set-bridge-url" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <div class="set-row">
+      <div class="set-label">Private System Client Key Credential string</div>
+      <input type="text" id="set-kite-key" placeholder="Client key credential mapping token mask...">
+    </div>
+    <div class="set-row">
+      <div class="set-label">Temporal Dynamic Active Session Web Token string (Dynamic Daily Cycle Reset)</div>
+      <input type="text" id="set-access-token" placeholder="Session programmatic validation token hash string value..." oninput="updateDailyChecklist();">
+    </div>
+    <button class="btn btn-primary" onclick="saveSettings()" style="margin-top:12px;">💾 Commit Variables Matrix Structure</button>
+  </div>
+</div>
+
+<div class="tab tab-content" id="tab-journal">
+  <div class="card">
+    <div class="card-title">📓 Integrated Matrix Dataset Parser Module</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:12px;">Ingest spreadsheet data blocks to dynamically generate system efficiency profiles.</div>
+    <label style="display:block;background:var(--bg3);border:2px dashed var(--border2);border-radius:var(--r2);padding:32px 16px;text-align:center;cursor:pointer;touch-action:manipulation;margin-bottom:8px;">
+      <input type="file" id="journal-file-input" accept=".xlsx,.xls,.csv" style="display:none;" onchange="parseTradeJournal(this)">
+      <div style="font-size:40px;margin-bottom:8px;">📂</div>
+      <div style="font-size:16px;font-weight:700;color:var(--amber);">Upload system trace sheet ledger files</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:6px;">Accepts structured data arrays within .xlsx, .xls, or .csv documents</div>
+    </label>
+    <div id="journal-status" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="result-section" id="journal-result">
+    <div class="metric-grid" id="journal-stats"></div>
+    <div class="card">
+      <div class="card-title">Dataset Parsing Model Yield Summaries</div>
+      <div id="journal-summary"></div>
+    </div>
+  </div>
+</div>
+
+</div></div><div class="bottom-nav">
+  <button class="bnav-btn active" onclick="showTab('mcx-signal',this)"><span class="bnav-icon">📊</span>MCX Matrix</button>
+  <button class="bnav-btn" onclick="showTab('mcx-position',this)"><span class="bnav-icon">💰</span>Yield Sandbox</button>
+  <button class="bnav-btn" onclick="showTab('nifty-signal',this)"><span class="bnav-icon">🎯</span>Index Engine</button>
+  <button class="bnav-btn" onclick="showTab('nifty-position',this)"><span class="bnav-icon">📈</span>Performance</button>
+  <button class="bnav-btn" onclick="showTab('momentum',this)"><span class="bnav-icon">🚀</span>Trend Suite</button>
+  <button class="bnav-btn" onclick="showTab('rules',this)"><span class="bnav-icon">✅</span>Governance</button>
+  <button class="bnav-btn" onclick="showTab('settings',this)"><span class="bnav-icon">⚙️</span>Bridge Configuration</button>
+  <button class="bnav-btn" onclick="showTab('journal',this)"><span class="bnav-icon">📓</span>Dataset Ledger</button>
+</div>
+
+<div class="alarm-overlay sl30" id="alarm-sl30">
+  <div class="alarm-title">🚨 RISK BOUNDARY EXCEEDED</div>
+  <div class="alarm-sub">TIGHT RISK PROTECTION ASSIGNED MITIGATION RUNNING<br>Vector scale variance reached preset -30% correction boundary limit node.<br>Execute immediate allocation structural recovery protocol.</div>
+  <button style="background:#fff;color:#cc0000;font-size:15px;font-weight:900;padding:20px;border:none;border-radius:14px;cursor:pointer;width:100%;" onclick="dismissAlarm('sl30')">Dismiss Boundary Intercept Alert</button>
+</div>
+
+<script>
+'use strict';
+
+// ── Secure localStorage Mock Isolation Engine Polyfill ──
+(function() {
+  try {
+    localStorage.setItem('_test', '1');
+    localStorage.removeItem('_test');
+  } catch(e) {
+    const _store = {};
+    window.localStorage = {
+      getItem: k => _store[k] !== undefined ? _store[k] : null,
+      setItem: (k, v) => { _store[k] = String(v); },
+      removeItem: k => { delete _store[k]; },
+      clear: () => { Object.keys(_store).forEach(k => delete _store[k]); }
+    };
+  }
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// SANITIZED MODEL CONSTANTS (SECURITY ASSURED)
+// ═══════════════════════════════════════════════════════════════
+const APP_VERSION          = 'v2.0-Production-Demo';
+const DEFAULT_EMAIL        = 'developer-sandbox-audit@internal-route.local';
+const DEFAULT_GEMINI       = 'DEMO_ENVIRONMENT_SECURITY_ABSTRACTION_KEY_VALUE_PASS';
+const MCX_LOT_SIZE         = 10;
+const NIFTY_LOT_SIZE       = 75;
+const STORAGE_KEY          = 'crude_hunter_v2_demo';
+const LEVELS_KEY           = 'crude_hunter_levels_demo';
+const MCX_DATA_KEY         = 'crude_hunter_mcx_data_demo';
+
+const NIFTY_STOCKS = [
+  { id:'hdfc',    name:'Component Alpha',  weight:0.13, kite:'MOCK:ALPHA'  },
+  { id:'reliance',name:'Component Beta',   weight:0.09, kite:'MOCK:BETA'   },
+  { id:'icici',   name:'Component Gamma',  weight:0.07, kite:'MOCK:GAMMA'  },
+  { id:'tcs',     name:'Component Delta',  weight:0.05, kite:'MOCK:DELTA'  },
+  { id:'infy',    name:'Component Epsilon',weight:0.04, kite:'MOCK:EPSILON'},
+  { id:'kotak',   name:'Component Zeta',   weight:0.04, kite:'MOCK:ZETA'   },
+  { id:'lt',      name:'Component Eta',    weight:0.04, kite:'MOCK:ETA'    },
+  { id:'axis',    name:'Component Theta',  weight:0.03, kite:'MOCK:THETA'  },
+  { id:'sbi',     name:'Component Iota',   weight:0.03, kite:'MOCK:IOTA'   },
+  { id:'itc',     name:'Component Kappa',  weight:0.03, kite:'MOCK:KAPPA'  }
+];
+
+// ═══════════════════════════════════════════════════════════════
+// SIMULATED SYSTEM DRIVERS
+// ═══════════════════════════════════════════════════════════════
+function getSettings() { return {}; }
+function loadSettings() { document.getElementById('set-tg-token').value = "Abp98x72...[Encrypted Hash Array Map Checked]"; }
+function saveSettings() { alert('✅ Configuration mapping schema updated in demo memory storage array layers.'); }
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.sb-nav-btn, .bnav-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+  
+  // High efficiency display generation simulator mapping logic handles view orchestration state vectors
+  if (id === 'nifty-signal') executeDemoSignalOrchestration();
+}
+
+function updateClock() {
+  var now = new Date();
+  document.getElementById('live-time').textContent = now.toTimeString().split(' ')[0].substring(0,5);
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ═══════════════════════════════════════════════════════════════
+// MOCK SIMULATION ENGINE (PROVING SYSTEM AND INTERFACE CAPABILITY)
+// ═══════════════════════════════════════════════════════════════
+function executeDemoSignalOrchestration() {
+  const statusEl = document.getElementById('nifty-fetch-status');
+  statusEl.innerHTML = '<div class="loading"><span class="spinner"></span>Parsing cross-origin data bridge lines...</div>';
+  
+  setTimeout(() => {
+    statusEl.innerHTML = `
+      <div class="fetch-row"><span class="fetch-icon">✅</span><span style="font-size:13px;color:var(--green);">Index Vector Cluster Base: Active Connection Synced [Status: Nominal]</span></div>
+      <div class="fetch-row"><span class="fetch-icon">✅</span><span style="font-size:13px;color:var(--text2);">Asset Volume Flow Momentum Velocity Array Range Bound Balance Check: Verified</span></div>
+      <div class="fetch-row"><span class="fetch-icon">✅</span><span style="font-size:13px;color:var(--amber);">Integrated Macro Factor Cross-Asset Index Weights Allocation Check: Active</span></div>
+    `;
+    
+    document.getElementById('header-nifty').textContent = "₹24,512";
+    document.getElementById('wti-price').textContent = "$78.45";
+    document.getElementById('header-brent').textContent = "$82.10";
+    
+    document.getElementById('pdh-val').textContent = "₹24,600 Line Ceiling";
+    document.getElementById('pdl-val').textContent = "₹24,350 Line Floor";
+  }, 1200);
+}
+
+function analyseMCX() {
+  document.getElementById('mcx-result').classList.add('show');
+  document.getElementById('mcx-signal-box').innerHTML = `
+    <div class="signal-box ce">
+      <div class="signal-dir ce">⚡ STRUCTURAL ALIGNMENT INDEX MODE VECTOR: MATCH FOUND</div>
+      <div class="signal-sub">Integrated algorithmic matrices yield cross-check concordance pass rating of 84/100</div>
+    </div>
+  `;
+  
+  document.getElementById('mcx-breakdown').innerHTML = `
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Proportional Data Balance Delta</div><div class="metric-val green">1.42</div></div>
+      <div class="metric"><div class="metric-label">Weighted Dynamic Mean Convergence</div><div class="metric-val white">₹6,324</div></div>
+    </div>
+  `;
+}
+
+function analyseNifty() {
+  document.getElementById('nifty-result').classList.add('show');
+  document.getElementById('nifty-signal-box').innerHTML = `
+    <div style="background:var(--green-bg);border:3px solid var(--green);border-radius:var(--r2);padding:20px;text-align:center;">
+      <div style="font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:4px;">PROCESSED DESIRED STATE VECTOR ENGINE MATCH</div>
+      <div style="font-size:28px;font-weight:900;color:var(--green);">🟢 PIPELINE EVALUATION OUTCOME: VECTOR ALIGNED</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:8px;">Integrated system layers evaluate structural trend data blocks at high directional threshold efficiency scores.</div>
+    </div>
+  `;
+  
+  document.getElementById('nifty-score-display').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div><div style="font-size:11px;color:var(--text3);">COMPOSITE DECISION VELOCITY SCALAR SCORE</div></div>
+      <div class="score-number" style="color:var(--green);">78 / 100</div>
+    </div>
+    <div class="score-bar-bg"><div class="score-bar-fill" style="width:78%;background:var(--green);"></div></div>
+  `;
+}
+
+function autoFetchMCXChain() {
+  const textNode = document.getElementById('mcx-auto-btn-text');
+  textNode.innerHTML = '<span class="spinner"></span>Querying mock API endpoint server pipelines...';
+  setTimeout(() => {
+    textNode.textContent = "🔄 TELEMETRY RE-SYNC ROUTINE COMPLETED";
+    document.getElementById('mcx-underlying').value = 6340;
+    document.getElementById('mcx-call-oi').value = 45000;
+    document.getElementById('mcx-put-oi').value = 58000;
+    document.getElementById('mcx-call-wall').value = 65000;
+    document.getElementById('mcx-put-wall').value = 62000;
+    analyseMCX();
+  }, 1000);
+}
+
+function autoCheckSL() {
+  var entry = parseFloat(document.getElementById('pos-entry').value) || 0;
+  var current = parseFloat(document.getElementById('pos-current').value) || 0;
+  if(entry > 0 && current > 0 && current <= (entry * 0.70)) {
+    fireAlarm('sl30');
+  }
+}
+
+function calcMCXPos() {
+  document.getElementById('mcx-pos-result').classList.add('show');
+  document.getElementById('mcx-pos-metrics').innerHTML = `
+    <div class="metric"><div class="metric-label">Simulated Efficiency Yield Performance</div><div class="metric-val green">₹4,250 Gain</div></div>
+    <div class="metric"><div class="metric-label">Matrix Scale Delta Return Profile Percentage</div><div class="metric-val green">+21.4% Variance</div></div>
+  `;
+}
+
+function calcNiftyPos() {
+  document.getElementById('nifty-pos-result').classList.add('show');
+  document.getElementById('np-metrics').innerHTML = `
+    <div class="metric"><div class="metric-label">Model Evaluation Simulated Structural Net Yield</div><div class="metric-val red">-₹1,120 Variance</div></div>
+    <div class="metric"><div class="metric-label">Variance Component Displacement Factor</div><div class="metric-val red">-6.2% Tracking Gap</div></div>
+  `;
+}
+
+function calcMomentum() {
+  document.getElementById('mf-verdict').innerHTML = `
+    <div style="background:var(--green-bg);border:2px solid var(--green);border-radius:14px;padding:18px;margin-bottom:12px;">
+      <div style="font-size:18px;font-weight:900;color:var(--green);">⚡ MODEL ENGINE: CONTINUUM VELOCITY STATE RECORDED</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px;">Trend saturation matrix computation records stable momentum scaling limits index score: 85/100</div>
+    </div>
+  `;
+}
+
+function updateDailyChecklist() {}
+function resetChecklist() { document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked')); }
+function toggleCheck(el) { el.classList.toggle('checked'); }
+function addLevel() { alert('Demo data injection array updated.'); }
+function fireAlarm(type) { document.getElementById('alarm-' + type).classList.add('active'); }
+function dismissAlarm(type) { document.getElementById('alarm-' + type).classList.remove('active'); }
+function toggleTheme() { document.body.classList.toggle('light'); }
+function fetchMCXVWAP() { document.getElementById('mcx-vwap').value = 6315; }
+function scanNewsGemini() { alert('Simulation UI Scan Call: Model architecture logic runs nominal diagnostics check.'); }
+function parseTradeJournal(input) { document.getElementById('journal-status').innerHTML = '<div class="status-box ok">✅ Simulation Dataset File Stream Scanned: Parsed 42 unique entry items into grid matrix nodes.</div>'; }
+</script>
+</body>
+</html>
